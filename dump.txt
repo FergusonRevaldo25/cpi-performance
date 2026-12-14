@@ -1,0 +1,623 @@
+﻿
+===== app\about\page.js =====
+import Link from "next/link";
+import PageHero from "@/components/PageHero";
+export const metadata = { title: "About Us | CPI" };
+export default function About() {
+  return (
+    <main>
+      <PageHero tag="Our story" title="The true potential of a car is hidden in its software.">
+        <p>Driven by a passion for the ultimate driving experience, we set out to become South Africa's leading authority in engine and gearbox software tuning.</p>
+      </PageHero>
+      <section><div className="wrap">
+        <div className="grid" style={{ marginTop: 0 }}>
+          <div className="card"><h3>The CPI Promise</h3><p>Performance doesn't have to come at the cost of reliability. Every file is optimized so even our highest-performing tunes are safe for daily driving.</p></div>
+          <div className="card"><h3>The Science of Performance</h3><p>The meticulous art of software calibration: custom ECU and TCU tunes with tangible, verifiable results.</p></div>
+          <div className="card"><h3>How We Work</h3><p>CPI software is distributed through our network of world-class dealers who specialize in upgrades, modification and service.</p></div>
+        </div>
+        <Link href="/dealers" className="btn">Find a dealer <b>â†’</b></Link><Link href="/contact" className="btn ghost">Contact us <b>â†’</b></Link>
+      </div></section>
+    </main>
+  );
+}
+
+
+===== app\contact\page.js =====
+"use client";
+import PageHero from "@/components/PageHero";
+import SocialLinks from "@/components/SocialLinks";
+export default function Contact() {
+  const send = (e) => {
+    e.preventDefault(); const f = new FormData(e.target);
+    window.location.href = `mailto:info@cpituned.co.za?subject=${encodeURIComponent("Website enquiry from " + f.get("n"))}&body=${encodeURIComponent(f.get("m") + "\n\n" + f.get("n") + "\n" + f.get("p") + "\n" + f.get("e"))}`;
+  };
+  return (
+    <main>
+      <PageHero tag="Contact us" title="Get in touch.">
+        <p>Have a question or a new project? We'll get back to you within 24 business hours.</p>
+        <SocialLinks />
+      </PageHero>
+      <section><div className="wrap">
+        <form onSubmit={send} style={{ marginTop: 0 }}>
+          <label>Name *<input name="n" required placeholder="John Smith" /></label>
+          <label>Email *<input name="e" type="email" required placeholder="JohnSmith@CPITuned.co.za" /></label>
+          <label>Phone *<input name="p" type="tel" required placeholder="023 890 8909" /></label>
+          <label>Message *<textarea name="m" rows="5" required placeholder="Ask us!" /></label>
+          <button className="btn" type="submit">Send message <b>â†’</b></button>
+        </form>
+      </div></section>
+    </main>
+  );
+}
+
+
+===== app\dealers\page.js =====
+import DealerList from "@/components/DealerList";
+import PageHero from "@/components/PageHero";
+export const metadata = { title: "Dealers | CPI" };
+export default function Dealers() {
+  return (
+    <main>
+      <PageHero tag="Dealer network" title="Find your nearest CPI dealer.">
+        <p>Not sure? Contact CPI HQ directly: ðŸ“ž 084 501 4334 Â· ðŸ“§ info@cpituned.co.za</p>
+      </PageHero>
+      <section><div className="wrap"><DealerList /></div></section>
+    </main>
+  );
+}
+
+
+===== app\services\page.js =====
+import Link from "next/link";
+import PageHero from "@/components/PageHero";
+export const metadata = { title: "Services | CPI" };
+export default function Services() {
+  return (
+    <main>
+      <PageHero tag="Our services" title="Unlocking your vehicle's true potential.">
+        <p>Every vehicle has untapped power waiting to be released. Our specialized software tuning redefines your driving experience.</p>
+      </PageHero>
+      <section><div className="wrap">
+        <div className="grid two-col" style={{ marginTop: 0 }}>
+          <div className="card"><h3>ECU software tuning</h3><p>The ECU is the brain of your car. We recalibrate factory software to safely unlock gains in horsepower and torque: a more powerful, responsive and efficient engine, without compromising reliability.</p></div>
+          <div className="card"><h3>TCU software tuning</h3><p>Faster, smoother gear changes, optimized shift points and raised torque limits that work seamlessly with an ECU tune.</p></div>
+        </div>
+        <h2>Why choose CPI?</h2>
+        <div className="grid">
+          <div className="card"><h3>Reliability first</h3><p>Operates within factory safety parameters.</p></div>
+          <div className="card"><h3>Proven results</h3><p>Dyno-proven gains in power and torque.</p></div>
+          <div className="card"><h3>Complete solution</h3><p>ECU and TCU working in harmony.</p></div>
+        </div>
+        <Link href="/dealers" className="btn">Find a dealer <b>â†’</b></Link><Link href="/contact" className="btn ghost">Contact us <b>â†’</b></Link>
+      </div></section>
+    </main>
+  );
+}
+
+
+===== app\shop\page.js =====
+import PageHero from "@/components/PageHero";
+export const metadata = { title: "Shop | CPI" };
+export default function Shop() {
+  return (
+    <main>
+      <PageHero tag="Shop" title="Coming soon.">
+        <p>We're hard at work getting our store ready for you. Check back soon!</p>
+      </PageHero>
+    </main>
+  );
+}
+
+
+===== app\globals.css =====
+:root{--bg:#f4f3f0;--ink:#0b0b0c;--mute:#5d5d63;--red:#e10600;--line:#dcdad5;--dark:#0e0e10}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--f-body),system-ui,sans-serif;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.logo,.big{font-family:var(--f-display),Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1}
+h1{font-size:clamp(44px,7.5vw,104px);margin:14px 0 24px;max-width:15ch}
+h2{font-size:clamp(34px,5vw,60px);margin:10px 0 18px}
+h3{font-size:26px;letter-spacing:.02em;margin-bottom:10px}
+p{color:var(--mute);max-width:60ch;margin-bottom:14px}
+.wrap{max-width:1200px;margin:auto;padding:0 24px}
+section,.page{padding:90px 0}.page{min-height:75vh}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--red);padding-left:34px;position:relative}
+.tag::before{content:"";position:absolute;left:0;top:50%;width:24px;height:2px;background:var(--red)}
+.hd{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top);background:rgba(244,243,240,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px;flex-wrap:wrap}
+.logo{font-size:28px;letter-spacing:.04em}.logo i{color:var(--red);font-style:normal;margin:0 2px}.logo span{font-size:14px;letter-spacing:.3em;margin-left:6px;font-family:var(--f-body)}
+nav{display:flex;gap:26px;flex-wrap:wrap}
+nav a{font-size:14px;font-weight:500;position:relative;padding:4px 0}
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+nav a:hover::after,nav a.on::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 28px;margin:6px 12px 0 0;background:var(--ink);color:#fff;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--ink);cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.btn b{transition:transform .3s}.btn:hover{background:var(--red);border-color:var(--red)}.btn:hover b{transform:translateX(6px)}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{color:#fff}
+.btn.sm{padding:10px 18px;margin:0;font-size:12px}
+.btn.light{background:#fff;color:var(--ink);border-color:#fff}.btn.light:hover{color:#fff}
+.hero{padding:70px 0 80px}.hero-in{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.panel{background:var(--dark);border-radius:4px;padding:26px;box-shadow:0 30px 60px rgba(0,0,0,.25);border-top:4px solid var(--red)}
+.gauge svg{width:100%;height:auto;display:block}.gt{font-family:var(--f-display)}
+.strip{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font:400 22px var(--f-display);letter-spacing:.1em}
+.strip div{display:inline-block;animation:mq 28s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.dark{background:var(--dark);color:#fff}.dark p{color:#a9a9b0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.dyno{background:#151518;border:1px solid #2a2a2e;padding:22px;border-radius:4px}.dyno small{color:#777;display:block;margin-top:8px}
+.seg{display:flex;gap:6px;margin-bottom:10px}
+.seg button{flex:1;padding:10px;background:transparent;border:1px solid #3a3a40;color:#aaa;font:600 13px var(--f-body);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.seg button:hover{color:#fff;border-color:#888}.seg button.on{background:var(--red);border-color:var(--red);color:#fff}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.2s ease forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.row{display:grid;grid-template-columns:90px 1fr 2fr;gap:24px;align-items:center;padding:30px 20px;border-bottom:1px solid var(--line);transition:background .3s,color .3s,padding .3s}
+.row em{font:400 40px var(--f-display);color:var(--red);font-style:normal}.row h3{font-size:44px;margin:0}.row p{margin:0}
+.row:hover{background:var(--ink);color:#fff;padding-left:36px}.row:hover p{color:#bbb}
+.cta{background:var(--ink);color:#fff;text-align:center}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:36px 0}.two-col{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:#fff;border:1px solid var(--line);padding:30px;border-bottom:4px solid var(--ink);transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);border-bottom-color:var(--red);box-shadow:0 18px 40px rgba(0,0,0,.1)}
+.card p{margin-bottom:6px}.card a:hover{color:var(--red)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:28px;padding-bottom:6px}
+.tabs button{white-space:nowrap;padding:10px 20px;background:#fff;border:1px solid var(--line);font:500 14px var(--f-body);cursor:pointer;transition:all .25s}
+.tabs button:hover{border-color:var(--ink)}.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+form{display:grid;gap:18px;max-width:640px;margin-top:20px}
+label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+input,textarea{display:block;width:100%;margin-top:6px;padding:14px;background:#fff;border:1px solid var(--line);font:inherit;transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 3px rgba(225,6,0,.15)}
+.ft{background:var(--dark);color:#fff;padding:70px 0 40px}.ft .big{font-size:clamp(40px,8vw,110px);color:#222226;-webkit-text-stroke:1px #444}
+.ft p{color:#a9a9b0;margin-top:14px}.ft small{color:#777}.ft a:hover{color:var(--red)}
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;background:#17a34a;color:#fff;padding:12px 20px;border-radius:40px;font-weight:600;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .25s}.wa:hover{transform:scale(1.07)}
+@media(max-width:860px){.hero-in,.two{grid-template-columns:1fr}.row{grid-template-columns:50px 1fr}.row p{grid-column:1/-1}.row h3{font-size:32px}nav{order:3;width:100%;gap:16px}}
+
+
+===== app\layout.js =====
+import { Anton, Inter } from "next/font/google";
+import "./globals.css";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--f-display" });
+const inter = Inter({ subsets: ["latin"], variable: "--f-body" });
+export const metadata = { title: "CPI Performance Innovation", description: "ECU & TCU software tuning, South Africa." };
+export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" className={`${anton.variable} ${inter.variable}`}>
+      <body><Header />{children}<Footer />
+        <a className="wa" href="https://api.whatsapp.com/send/?phone=27845014334&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </body>
+    </html>
+  );
+}
+
+
+===== app\page.js =====
+import Link from "next/link";
+import Dyno from "@/components/Dyno";
+import Gauge from "@/components/Gauge";
+import HeroSlider from "@/components/HeroSlider";
+const pillars = [["01", "Power", "Vehicles tuned with CPI software regularly make some of the highest kW figures in their classes."], ["02", "Efficiency", "Enhanced fuel-efficiency on your daily drive, well below your manufacturer's factory claims."], ["03", "Reliability", "Software meticulously optimized so every car remains durable and dependable."]];
+export default function Home() {
+  return (
+    <main>
+      <HeroSlider />
+      <div className="strip"><div>ECU TUNING â—† TCU TUNING â—† DYNO PROVEN â—† 20+ DEALERS â—† ECU TUNING â—† TCU TUNING â—† DYNO PROVEN â—† 20+ DEALERS â—† </div></div>
+      <section><div className="wrap two">
+        <div><span className="tag">Welcome to CPI</span><h2>The home of performance innovation</h2>
+          <p>We are industry leaders in vehicle software and performance modifications, with over 20 certified dealers nation-wide and internationally.</p>
+          <p>Whether you are chasing a 10 second 1/4 mile or looking to stretch your tank further, we have something for you.</p>
+          <Link href="/services" className="btn">Find out more <b>â†’</b></Link></div>
+        <div className="panel"><Gauge /></div>
+      </div></section>
+      <section className="dark"><div className="wrap two">
+        <div><span className="tag">The CPI difference</span><h2>Chasing a 10 second quarter mile or a longer tank?</h2>
+          <p>CPI has developed the most reliable and consistent software tuning packages, optimized for all makes and models, using the best remapping system and software on the market.</p></div>
+        <Dyno />
+      </div></section>
+      <section><div className="wrap"><span className="tag">What makes us the best?</span>
+        {pillars.map(([n, t, d]) => <div className="row" key={n}><em>{n}</em><h3>{t}</h3><p>{d}</p></div>)}
+      </div></section>
+      <section className="cta"><div className="wrap"><h2>Find a dealer closest to you</h2>
+        <Link href="/dealers" className="btn light">Find a dealer <b>â†’</b></Link></div></section>
+    </main>
+  );
+}
+
+
+===== components\DealerList.js =====
+"use client";
+import { useState } from "react";
+import { dealers } from "@/data/dealers";
+export default function DealerList() {
+  const regions = Object.keys(dealers);
+  const [r, setR] = useState(regions[0]);
+  const list = dealers[r];
+  return (
+    <>
+      <div className="tabs">{regions.map(x => <button key={x} className={x === r ? "on" : ""} onClick={() => setR(x)}>{x}</button>)}</div>
+      <div className="grid">
+        {list.length ? list.map(d => (
+          <div className="card" key={d.name}><h3>{d.name}</h3><p>ðŸ“ {d.loc}</p>
+            {d.tel.map(t => <p key={t}>ðŸ“ž {t}</p>)}{d.mail && <p>ðŸ“§ <a href={`mailto:${d.mail}`}>{d.mail}</a></p>}</div>
+        )) : <div className="card"><h3>Details coming soon</h3><p>No listing yet for {r}. Contact CPI HQ and we'll connect you with a specialist.</p></div>}
+      </div>
+    </>
+  );
+}
+
+
+===== components\Dyno.js =====
+"use client";
+import { useState } from "react";
+const stock = "M30,230 C90,200 150,150 220,120 C290,92 340,90 400,100 C450,108 480,140 520,190";
+const tuned = "M30,222 C90,180 150,118 220,82 C290,52 340,50 400,64 C450,76 482,112 520,170";
+export default function Dyno() {
+  const [on, setOn] = useState(true);
+  return (
+    <div className="dyno">
+      <div className="seg">
+        <button className={!on ? "on" : ""} onClick={() => setOn(false)}>Stock</button>
+        <button className={on ? "on" : ""} onClick={() => setOn(true)}>CPI tune</button>
+      </div>
+      <svg viewBox="0 0 550 260">
+        {[50, 100, 150, 200].map(y => <line key={y} x1="30" x2="530" y1={y} y2={y} stroke="#2a2a2e" />)}
+        <path d={stock} fill="none" stroke="#8b8b92" strokeWidth="3" />
+        {on && <path key="t" d={tuned} fill="none" stroke="#e10600" strokeWidth="4" pathLength="1" className="draw" />}
+        <text x="30" y="252" fill="#777" fontSize="11">RPM â†’</text>
+      </svg>
+      <small>Illustrative curve. Real dyno results vary by vehicle.</small>
+    </div>
+  );
+}
+
+
+===== components\Footer.js =====
+import SocialLinks from "./SocialLinks";
+export default function Footer() {
+  return (
+    <footer className="ft"><div className="wrap">
+      <div className="big">LET'S COMMUNICATE</div>
+      <SocialLinks />
+      <p><a href="mailto:info@cpituned.co.za">info@cpituned.co.za</a> Â· <a href="tel:+27845014334">+27 84 501 4334</a> Â· KZN, South Africa</p>
+      <small>Â© CPI Performance Innovation 2025 Â· Built by <a href="https://magmedia.co.za/">MAGMedia</a></small>
+    </div></footer>
+  );
+}
+
+
+===== components\Gauge.js =====
+"use client";
+import { useEffect, useState } from "react";
+
+const f = (n) => Number(n.toFixed(2)); // round so server and client match
+
+export default function Gauge() {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    const t = setTimeout(() => setV(0.72), 300);
+    return () => clearTimeout(t);
+  }, []);
+  const a = -120 + v * 240;
+  const ticks = Array.from({ length: 41 }, (_, i) => i);
+  return (
+    <div
+      className="gauge"
+      onMouseEnter={() => setV(0.95)}
+      onMouseLeave={() => setV(0.72)}
+    >
+      <svg viewBox="0 0 300 300" role="img" aria-label="Tachometer">
+        {ticks.map((i) => {
+          const r = ((-120 + i * 6) * Math.PI) / 180,
+            big = i % 5 === 0,
+            r1 = big ? 112 : 120;
+          return (
+            <line
+              key={i}
+              x1={f(150 + 132 * Math.sin(r))}
+              y1={f(150 - 132 * Math.cos(r))}
+              x2={f(150 + r1 * Math.sin(r))}
+              y2={f(150 - r1 * Math.cos(r))}
+              stroke={i > 32 ? "#e10600" : "#fff"}
+              strokeWidth={big ? 3 : 1.2}
+              opacity={big ? 1 : 0.5}
+            />
+          );
+        })}
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => {
+          const r = ((-120 + i * 30) * Math.PI) / 180;
+          return (
+            <text
+              key={i}
+              x={f(150 + 92 * Math.sin(r))}
+              y={f(150 - 92 * Math.cos(r) + 5)}
+              fill="#fff"
+              fontSize="14"
+              textAnchor="middle"
+              className="gt"
+            >
+              {i}
+            </text>
+          );
+        })}
+        <g
+          style={{
+            transform: `rotate(${a}deg)`,
+            transformOrigin: "150px 150px",
+            transition: "transform 1.4s cubic-bezier(.2,.9,.2,1)",
+          }}
+        >
+          <polygon points="147,150 153,150 150,28" fill="#e10600" />
+        </g>
+        <circle
+          cx="150"
+          cy="150"
+          r="14"
+          fill="#111"
+          stroke="#fff"
+          strokeWidth="2"
+        />
+        <text
+          x="150"
+          y="215"
+          textAnchor="middle"
+          fill="#fff"
+          fontSize="40"
+          className="gt"
+        >
+          +{Math.round(v * 40)}%
+        </text>
+        <text
+          x="150"
+          y="238"
+          textAnchor="middle"
+          fill="#9a9a9a"
+          fontSize="11"
+          letterSpacing="3"
+        >
+          POWER GAIN Â· ILLUSTRATIVE
+        </text>
+      </svg>
+    </div>
+  );
+}
+
+
+===== components\Header.js =====
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import "./shell.css";
+
+const left = [["/", "Home"], ["/about", "About Us"], ["/services", "Services"]];
+const right = [["/dealers", "Dealers"], ["/shop", "Shop"], ["/contact", "Contact Us"]];
+
+export default function Header() {
+  const path = usePathname();
+  const item = ([h, l]) => <Link key={h} href={h} className={path === h ? "on" : ""}>{l}</Link>;
+  return (
+    <header className="hd">
+      <div className="wrap hd-in">
+        <nav className="hd-l">{left.map(item)}</nav>
+        <Link href="/" className="logo-slot" aria-label="CPI Performance Innovation, home" />
+        <nav className="hd-r">{right.map(item)}</nav>
+      </div>
+    </header>
+  );
+}
+
+
+===== components\hero.css =====
+.hs{position:relative;height:calc(100svh - 72px);min-height:560px;max-height:920px;background:#000;overflow:hidden;color:#fff;touch-action:pan-y}
+.hs-track{display:flex;height:100%;transition:transform .95s cubic-bezier(.77,0,.18,1)}
+.hs-slide{flex:0 0 100%;height:100%;overflow:hidden}
+.hs-slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.12);transition:transform 7s ease-out}
+.hs-slide.on img{transform:scale(1)}
+.hs::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.15) 55%,transparent),linear-gradient(0deg,rgba(0,0,0,.7),transparent 40%)}
+.hs-copy{position:absolute;z-index:2;left:0;right:0;bottom:130px}
+.hs-copy .tag{color:#fff}.hs-copy .tag::before{background:var(--red)}
+.hs-copy h1{color:#fff;max-width:14ch;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+.btn.light-ghost{color:#fff;border-color:#fff;background:transparent}
+.btn.light-ghost:hover{background:var(--red);border-color:var(--red)}
+.hs-ui{position:absolute;z-index:3;left:0;right:0;bottom:36px;display:flex;align-items:center;gap:28px}
+.hs-count{font:400 22px var(--f-display);letter-spacing:.08em;white-space:nowrap}
+.hs-count b{font-weight:400;font-size:34px;color:var(--red)}
+.hs-count span{font:500 12px var(--f-body);letter-spacing:.18em;text-transform:uppercase;margin-left:16px;opacity:.8}
+.hs-bars{flex:1;display:flex;gap:8px}
+.hs-bars button{flex:1;height:22px;background:none;border:0;padding:0;cursor:pointer;position:relative}
+.hs-bars button::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(255,255,255,.3);transition:height .25s,top .25s}
+.hs-bars button:hover::before{height:4px;top:9px}
+.hs-bars i{position:absolute;left:0;top:10px;height:2px;width:0;background:var(--red);transition:height .25s,top .25s}
+.hs-bars button:hover i{height:4px;top:9px}
+.hs-bars .done i{width:100%}
+.hs-bars .on i{animation:hsfill linear forwards}
+@keyframes hsfill{from{width:0}to{width:100%}}
+.hs-arrows{display:flex;gap:8px}
+.hs-arrows button{width:48px;height:48px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.5);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(6px);transition:background .25s,border-color .25s,transform .25s}
+.hs-arrows button:hover{background:var(--red);border-color:var(--red);transform:translateY(-2px)}
+@media(max-width:700px){.hs-copy{bottom:150px}.hs-count span{display:none}.hs-ui{gap:14px}.hs-arrows button{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.hs-track{transition:none}.hs-slide img{transition:none;transform:none}}
+
+/* fixes */
+.hs{padding:0}
+.hs-copy h1{font-size:clamp(40px,min(6vw,11vh),88px);max-width:22ch;margin:12px 0 22px}
+
+
+===== components\HeroSlider.js =====
+"use client";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import "./hero.css";
+
+const slides = [
+  { img: "/hero/m3-blue.jpg", alt: "Blue BMW M3 outside a modern building", cap: "M-series saloon" },
+  { img: "/hero/hilux-red.jpg", alt: "Red Toyota Hilux GR Sport", cap: "GR Sport bakkie" },
+  { img: "/hero/m3-touring.jpg", alt: "Blue BMW M3 Touring with the bonnet open", cap: "Under the bonnet" },
+  { img: "/hero/hilux-snow.jpg", alt: "Two Toyota Hilux bakkies on a snowy airfield", cap: "Double cab bakkies" },
+  { img: "/hero/m3-snow.jpg", alt: "Two blue BMW M3s on a snowy airfield", cap: "Twin M3s" },
+  { img: "/hero/hilux-blue.jpg", alt: "Blue Toyota Hilux GR Sport with the bonnet open", cap: "Built for power" },
+  { img: "/hero/m8-porsche.jpg", alt: "BMW M8 and Porsche 911 driving on a forest road", cap: "On the road" },
+];
+const DELAY = 6000;
+const pad = (n) => String(n).padStart(2, "0");
+
+export default function HeroSlider() {
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const x0 = useRef(null);
+  const go = (n) => setI((n + slides.length) % slides.length);
+
+  useEffect(() => {
+    if (paused) return;
+    const t = setTimeout(() => setI((v) => (v + 1) % slides.length), DELAY);
+    return () => clearTimeout(t);
+  }, [i, paused]);
+
+  return (
+    <section
+      className="hs"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={(e) => (x0.current = e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        if (x0.current === null) return;
+        const dx = e.changedTouches[0].clientX - x0.current;
+        if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1));
+        x0.current = null;
+      }}
+    >
+      <div className="hs-track" style={{ transform: `translateX(-${i * 100}%)` }}>
+        {slides.map((s, n) => (
+          <div className={`hs-slide${n === i ? " on" : ""}`} key={s.img}>
+            <img src={s.img} alt={s.alt} loading={n === 0 ? "eager" : "lazy"} />
+          </div>
+        ))}
+      </div>
+
+      <div className="hs-copy wrap">
+        <span className="tag">The Home of Performance Innovation</span>
+        <h1>Experience performance innovation with every shift.</h1>
+        <Link href="/about" className="btn">About Us <b>â†’</b></Link>
+        <Link href="/dealers" className="btn ghost light-ghost">Find a dealer <b>â†’</b></Link>
+      </div>
+
+      <div className="hs-ui wrap">
+        <div className="hs-count"><b>{pad(i + 1)}</b> / {pad(slides.length)}<span>{slides[i].cap}</span></div>
+        <div className="hs-bars">
+          {slides.map((s, n) => (
+            <button key={s.img} aria-label={`Go to slide ${n + 1}`} className={n === i ? "on" : n < i ? "done" : ""} onClick={() => go(n)}>
+              <i key={n === i ? i : "x"} style={{ animationDuration: `${DELAY}ms`, animationPlayState: paused ? "paused" : "running" }} />
+            </button>
+          ))}
+        </div>
+        <div className="hs-arrows">
+          <button aria-label="Previous slide" onClick={() => go(i - 1)}>â†</button>
+          <button aria-label="Next slide" onClick={() => go(i + 1)}>â†’</button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+===== components\PageHero.js =====
+import "./shell.css";
+export default function PageHero({ tag, title, children, image = "/hero/gtr.jpg", alt = "Black Nissan GT-R" }) {
+  return (
+    <section className="ph">
+      <div className="ph-img"><img src={image} alt={alt} /></div>
+      <div className="wrap ph-copy">
+        <span className="tag">{tag}</span>
+        <h1>{title}</h1>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+
+===== components\shell.css =====
+/* ---------- header with banner background ---------- */
+header.hd{background:#000 url(/hero/header-bg.jpg) center / auto 100% no-repeat;border-bottom:3px solid var(--red);backdrop-filter:none}
+header.hd .hd-in{display:grid;grid-template-columns:1fr 340px 1fr;align-items:center;min-height:84px;padding-block:0;gap:0}
+header.hd nav{display:flex;gap:28px;flex-wrap:nowrap}
+.hd-l{justify-content:flex-end;padding-right:28px}
+.hd-r{padding-left:28px}
+.logo-slot{display:block;height:84px}
+header.hd nav a{color:#fff;opacity:.88;font-size:14px;font-weight:500;letter-spacing:.04em;white-space:nowrap;transition:opacity .25s,color .25s}
+header.hd nav a:hover,header.hd nav a.on{opacity:1}
+header.hd nav a.on{color:#fff}
+@media(max-width:1000px){
+  header.hd{background-size:auto 64px;background-position:center top}
+  header.hd .hd-in{grid-template-columns:1fr;gap:0;min-height:0;padding-bottom:12px}
+  .logo-slot{height:64px;order:-1}
+  header.hd nav{flex-wrap:wrap;justify-content:center;gap:8px 20px;padding:0}
+}
+/* ---------- inner page hero with car on the right ---------- */
+.ph{position:relative;background:#0b0b0c;color:#fff;overflow:hidden;padding:0;min-height:480px;display:flex;align-items:center}
+.ph-img{position:absolute;top:0;right:0;bottom:0;width:58%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%)}
+.ph-img img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;transition:transform 1.4s ease}
+.ph:hover .ph-img img{transform:scale(1.04)}
+.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--red),transparent 60%)}
+.ph-copy{position:relative;z-index:1;width:100%;padding-block:72px}
+.ph .tag{color:#fff}
+.ph h1{color:#fff;font-size:clamp(40px,6vw,84px);max-width:13ch;margin:14px 0 20px}
+.ph p{color:#b9b9c0}
+@media(max-width:860px){.ph{min-height:400px}.ph-img{width:100%;opacity:.4;-webkit-mask-image:none;mask-image:none}}
+
+
+===== components\social.css =====
+.social{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.social a{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid #4a4a52;color:#fff;font:600 13px var(--f-body);letter-spacing:.1em;text-transform:uppercase;transition:background .3s,border-color .3s,color .3s,transform .3s}
+.social svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.social a:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-3px)}
+.social.light a{color:var(--ink);border-color:var(--line);background:#fff}
+.social.light a:hover{color:#fff;background:var(--red);border-color:var(--red)}
+@media(max-width:520px){.social a span{display:none}.social a{padding:13px}}
+
+
+===== components\SocialLinks.js =====
+import "./social.css";
+
+export const socials = [
+  { label: "Facebook", href: "https://www.facebook.com/cpiperformance", icon: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /> },
+  { label: "Instagram", href: "https://www.instagram.com/cpiperformance/", icon: <><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></> },
+  { label: "WhatsApp", href: "https://api.whatsapp.com/send/?phone=27845014334&text&type=phone_number&app_absent=0", icon: <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /> },
+  { label: "TikTok", href: "https://www.tiktok.com/@cpicpt", icon: <><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></> },
+];
+
+export default function SocialLinks({ light = false }) {
+  return (
+    <div className={`social${light ? " light" : ""}`}>
+      {socials.map((s) => (
+        <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">{s.icon}</svg>
+          <span>{s.label}</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+
+===== data\dealers.js =====
+export const dealers = {
+  "Kwa-Zulu Natal": [
+    { name: "AG Motorworx (Amanzimtoti)", loc: "Amanzimtoti", tel: ["081 240 0957"], mail: "nazeerg@agmotorworx.co.za" },
+    { name: "Deshan (CPI KZN)", loc: "KZN", tel: ["062 069 4617"] },
+    { name: "AR Motortech (Springfield)", loc: "Springfield, Durban", tel: ["083 788 1078"], mail: "armotortech1@gmail.com" },
+    { name: "CPI Ballito", loc: "Shop No. 26, Kyalami Park, Ballito", tel: ["032 946 0341", "WhatsApp 076 946 034", "Cell 076 584 6756"], mail: "cpiballito@gmail.com" },
+    { name: "CPI Pietermaritzburg (PMB)", loc: "Pietermaritzburg", tel: ["Scotty 082 868 7862", "Zufer 081 422 4310"], mail: "cpipmb@icloud.com" },
+    { name: "CPI Richards Bay", loc: "Richards Bay", tel: ["081 240 0957"], mail: "rb@cpituned.co.za" },
+    { name: "Kinetic Garage", loc: "Unit 7 Reach Park, 28 Cordova Close, Briardene", tel: ["Kyle 083 790 5138", "Shop 084 999 1860"], mail: "jhb@cpituned.co.za" },
+    { name: "KTM Automotive Durban", loc: "490 Clare Road, Palmiet, Durban", tel: ["Kesi 072 198 0233", "Thrishen 082 497 8606"], mail: "ktmautodbn@gmail.com" },
+  ],
+  Gauteng: [], "Western Cape": [], "Northern Cape": [], "Eastern Cape": [], Namibia: [], Kenya: [], Tanzania: [],
+};
+
+
+===== jsconfig.json =====
+{"compilerOptions":{"paths":{"@/*":["./*"]}}}
+
+
+===== package.json =====
+{"name":"cpi-performance","version":"1.0.0","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start"},"dependencies":{"next":"^15.0.0","react":"^19.0.0","react-dom":"^19.0.0"}}
+

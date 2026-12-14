@@ -1,0 +1,4 @@
+/* "LET'S COMMUNICATE": red fill sweeps across on hover */
+.ft .big{display:inline-block;max-width:100%;cursor:default;color:transparent;-webkit-text-stroke:1px #555;background:linear-gradient(90deg,var(--red) 50%,#222226 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-position .9s cubic-bezier(.77,0,.18,1),-webkit-text-stroke-color .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.ft .big:hover,.ft .big:active{background-position:0 0;-webkit-text-stroke-color:var(--red);transform:translateX(10px)}
+@media(prefers-reduced-motion:reduce){.ft .big{transition:none}.ft .big:hover{transform:none}}

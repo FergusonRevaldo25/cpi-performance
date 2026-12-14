@@ -1,0 +1,27 @@
+/* ---------- header with banner background ---------- */
+header.hd{background:#000 url(/hero/header-bg.jpg) center / auto 100% no-repeat;border-bottom:3px solid var(--red);backdrop-filter:none}
+header.hd .hd-in{display:grid;grid-template-columns:1fr 340px 1fr;align-items:center;min-height:84px;padding-block:0;gap:0}
+header.hd nav{display:flex;gap:28px;flex-wrap:nowrap}
+.hd-l{justify-content:flex-end;padding-right:28px}
+.hd-r{padding-left:28px}
+.logo-slot{display:block;height:84px}
+header.hd nav a{color:#fff;opacity:.88;font-size:14px;font-weight:500;letter-spacing:.04em;white-space:nowrap;transition:opacity .25s,color .25s}
+header.hd nav a:hover,header.hd nav a.on{opacity:1}
+header.hd nav a.on{color:#fff}
+@media(max-width:1000px){
+  header.hd{background-size:auto 64px;background-position:center top}
+  header.hd .hd-in{grid-template-columns:1fr;gap:0;min-height:0;padding-bottom:12px}
+  .logo-slot{height:64px;order:-1}
+  header.hd nav{flex-wrap:wrap;justify-content:center;gap:8px 20px;padding:0}
+}
+/* ---------- inner page hero with car on the right ---------- */
+.ph{position:relative;background:#0b0b0c;color:#fff;overflow:hidden;padding:0;min-height:480px;display:flex;align-items:center}
+.ph-img{position:absolute;top:0;right:0;bottom:0;width:58%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%)}
+.ph-img img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;transition:transform 1.4s ease}
+.ph:hover .ph-img img{transform:scale(1.04)}
+.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--red),transparent 60%)}
+.ph-copy{position:relative;z-index:1;width:100%;padding-block:72px}
+.ph .tag{color:#fff}
+.ph h1{color:#fff;font-size:clamp(40px,6vw,84px);max-width:13ch;margin:14px 0 20px}
+.ph p{color:#b9b9c0}
+@media(max-width:860px){.ph{min-height:400px}.ph-img{width:100%;opacity:.4;-webkit-mask-image:none;mask-image:none}}

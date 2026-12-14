@@ -1,0 +1,33 @@
+.hs{position:relative;height:calc(100svh - 72px);min-height:560px;max-height:920px;background:#000;overflow:hidden;color:#fff;touch-action:pan-y}
+.hs-track{display:flex;height:100%;transition:transform .95s cubic-bezier(.77,0,.18,1)}
+.hs-slide{position:relative;flex:0 0 100%;height:100%;overflow:hidden}
+.hs-slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.12);transition:transform 7s ease-out}
+.hs-slide.on img{transform:scale(1)}
+.hs::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.15) 55%,transparent),linear-gradient(0deg,rgba(0,0,0,.7),transparent 40%)}
+.hs-copy{position:absolute;z-index:2;left:0;right:0;bottom:130px}
+.hs-copy .tag{color:#fff}.hs-copy .tag::before{background:var(--red)}
+.hs-copy h1{color:#fff;max-width:14ch;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+.btn.light-ghost{color:#fff;border-color:#fff;background:transparent}
+.btn.light-ghost:hover{background:var(--red);border-color:var(--red)}
+.hs-ui{position:absolute;z-index:3;left:0;right:0;bottom:36px;display:flex;align-items:center;gap:28px}
+.hs-count{font:400 22px var(--f-display);letter-spacing:.08em;white-space:nowrap}
+.hs-count b{font-weight:400;font-size:34px;color:var(--red)}
+.hs-count span{font:500 12px var(--f-body);letter-spacing:.18em;text-transform:uppercase;margin-left:16px;opacity:.8}
+.hs-bars{flex:1;display:flex;gap:8px}
+.hs-bars button{flex:1;height:22px;background:none;border:0;padding:0;cursor:pointer;position:relative}
+.hs-bars button::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(255,255,255,.3);transition:height .25s,top .25s}
+.hs-bars button:hover::before{height:4px;top:9px}
+.hs-bars i{position:absolute;left:0;top:10px;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:height .25s,top .25s}
+.hs-bars button:hover i{height:4px;top:9px}
+.hs-bars .done i{transform:scaleX(1)}
+.hs-bars .on i{animation:hsfill linear forwards}
+@keyframes hsfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hs-arrows{display:flex;gap:8px}
+.hs-arrows button{width:48px;height:48px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.5);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(6px);transition:background .25s,border-color .25s,transform .25s}
+.hs-arrows button:hover{background:var(--red);border-color:var(--red);transform:translateY(-2px)}
+@media(max-width:700px){.hs-copy{bottom:150px}.hs-count span{display:none}.hs-ui{gap:14px}.hs-arrows button{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.hs-track{transition:none}.hs-slide img{transition:none;transform:none}}
+
+/* fixes */
+.hs{padding:0}
+.hs-copy h1{font-size:clamp(34px,min(6vw,11vh),88px);max-width:22ch;margin:12px 0 22px}
